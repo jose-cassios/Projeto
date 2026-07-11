@@ -1,0 +1,68 @@
+========================================
+PyTorch detectou CUDA?: SIM ✅
+Placa de Vídeo em uso: NVIDIA GeForce RTX 3050 Laptop GPU
+Total de placas dedicadas: 1
+========================================
+
+1. Localizando dataset...
+Encontradas 2522 imagens de treino e 1669 de validação.
+2. Carregando modelo SegFormer...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=7` which is incompatible to the `id2label` map of length `150`.
+Loading weights: 100%|████████████████████████████████████████████████████████| 380/380 [00:00<00:00, 52320.37it/s]
+[transformers] SegformerForSemanticSegmentation LOAD REPORT from: nvidia/segformer-b2-finetuned-ade-512-512
+Key                           | Status   |                                                                                                     
+------------------------------+----------+-----------------------------------------------------------------------------------------------------
+decode_head.classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150]) vs model:torch.Size([7])                      
+decode_head.classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150, 768, 1, 1]) vs model:torch.Size([7, 768, 1, 1])
+
+Notes:
+- MISMATCH:     ckpt weights were loaded, but they did not match the original empty weight shapes.
+3. Iniciando Treinamento...
+
+Época 1/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:37<00:00,  1.77s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.94it/s]
+Loss Treino: 0.9163 | Loss Val: 0.8555
+Melhor modelo salvo!
+
+Época 2/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:32<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.95it/s]
+Loss Treino: 0.6761 | Loss Val: 1.0440
+
+Época 3/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:30<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.96it/s]
+Loss Treino: 0.6224 | Loss Val: 0.8061
+Melhor modelo salvo!
+
+Época 4/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:30<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.95it/s]
+Loss Treino: 0.5779 | Loss Val: 1.0714
+
+Época 5/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:30<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.95it/s]
+Loss Treino: 0.5494 | Loss Val: 1.3989
+
+Época 6/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:29<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:21<00:00,  2.95it/s]
+Loss Treino: 0.5275 | Loss Val: 1.3288
+
+Época 7/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [32:45<00:00,  3.12s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:19<00:00,  3.00it/s]
+Loss Treino: 0.4999 | Loss Val: 1.0854
+
+Época 8/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [18:27<00:00,  1.76s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [02:20<00:00,  2.98it/s]
+Loss Treino: 0.4861 | Loss Val: 1.1191
+
+Época 9/50
+Treino: 100%|████████████████████████████████████████████████████████████████████| 631/631 [41:42<00:00,  3.97s/it]
+Validação: 100%|█████████████████████████████████████████████████████████████████| 418/418 [03:17<00:00,  2.12it/s]
+Loss Treino: 0.4684 | Loss Val: 1.2806

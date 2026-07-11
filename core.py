@@ -9,6 +9,7 @@ from torch.utils.data import Dataset, DataLoader
 from transformers import SegformerForSemanticSegmentation
 from typing import List, Tuple, Dict, Optional
 from tqdm import tqdm
+from config import config
 
 class LoveDADataset(Dataset):
     """Lê imagens RGB e máscaras em escala de cinza com Augmentation."""
@@ -16,9 +17,11 @@ class LoveDADataset(Dataset):
         self.data_list = data_list
         self.is_train = is_train
         
-        # Augmentation apenas no treino
+        h, w = config.IMAGE_SIZE
+        
         if self.is_train:
             self.transform = A.Compose([
+                A.Resize(h, w),
                 A.HorizontalFlip(p=0.5),
                 A.VerticalFlip(p=0.5),
                 A.RandomRotate90(p=0.5),
@@ -27,7 +30,11 @@ class LoveDADataset(Dataset):
                 ToTensorV2()
             ])
         else:
-            self.transform = A.Compose([A.Normalize(), ToTensorV2()])
+            self.transform = A.Compose([
+                A.Resize(h, w),
+                A.Normalize(), 
+                ToTensorV2()
+            ])
 
     def __len__(self) -> int:
         return len(self.data_list)

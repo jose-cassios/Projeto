@@ -15,7 +15,7 @@ class Config:
     
     # Training
     EPOCHS: int = 50
-    BATCH_SIZE: int = 1
+    BATCH_SIZE: int = 4
     LEARNING_RATE: float = 1e-4
     NUM_WORKERS: int = 0
     DEVICE: str = "cuda" if torch.cuda.is_available() else "cpu"
